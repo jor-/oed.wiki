@@ -8,9 +8,9 @@ application.
 
   * Specify the model
   * Creating and configuring an `solver` object
-  * Optimizing measuring points
-  * Quality of measuring points
-  * Estimating model parameters
+  * Optimizing measurements
+  * Quality of measurements
+  * Optimize model parameters
   * Changing the options
 
 ## Specify the model
@@ -90,7 +90,7 @@ can arise for example from experience or previous measurements.
     solver_object.set_initial_parameter_estimation(parameter_estimation);
     
 
-Next you have to specify possible measuring points and there corresponding
+Next you have to specify possible measurements and there corresponding
 variances of the measurement errors. This can be done via the
 [`constructor`](matlab:doc('solver.solver')) and the
 [`set_possible_measurements`](matlab:doc('solver.set_possible_measurements'))
@@ -102,25 +102,25 @@ method.
     
 
 If you already have done previous measurements, this can be included. The
-measuring points and there corresponding variances of the measurement errors
-can be set via the [`set_accomplished_measurements`](matlab:doc('solver.set_ac
-complished_measurements')) method.
+measurements and there corresponding variances of the measurement errors can
+be set via the [`set_accomplished_measurements`](matlab:doc('solver.set_accomp
+lished_measurements')) method.
 
     
     solver_object.set_accomplished_measurements(measuring_points, ...
         corresponding_variances, measuring_results);
     
 
-## Optimizing measuring points
+## Optimizing measurements
 
-Now you can calculate the optimal measuring points by using the
+Now you can calculate the optimal measurements by using the
 [`get_optimized_weightings`](matlab:doc('solver.get_optimized_weightings'))
 method of your solver object. The result of the
 [`get_optimized_weightings`](matlab:doc('solver.get_optimized_weightings'))
-method is a weighting 0 or 1 for each measuring points. 1 means the measuring
-point has been chosen and 0 means the measuring point has not been chosen. You
-can pass linear constraints to the measuring points. Thereby, for example, a
-restriction to the cost of the measurements can be achieved.
+method is a weighting 0 or 1 for each measurements. 1 means the measurement
+has been chosen and 0 means the measurement has not been chosen. You can pass
+linear constraints to the measurements. Thereby, for example, a restriction to
+the cost of the measurements can be achieved.
 
     
     weightings = solver_object.get_optimized_weightings(A, b);
@@ -133,9 +133,9 @@ restricted. This can be achieved directly as follows.
     weightings = solver_object.get_optimized_weightings(maximal);
     
 
-## Quality of measuring points
+## Quality of measurements
 
-You can also calculate the quality of a set of measuring points with the
+You can also calculate the quality of a set of measurements with the
 [`get_quality`](matlab:doc('solver.get_quality')) method. This allows, for
 example, to calculate the quality resulting by omitting some measurements.
 
@@ -143,15 +143,15 @@ example, to calculate the quality resulting by omitting some measurements.
     quality = solver_object.get_quality(weightings);
     
 
-## Estimating model parameters
+## Optimize model parameters
 
-If you have done previous measurements you can estimate the model parameters
+If you have done previous measurements you can optimize the model parameters
 with your measurement results. For that you can use the
-[`get_optimized_parameters`](matlab:doc('solver.get_optimized_parameters'))
+[`get_optimal_parameters`](matlab:doc('solver.get_optimal_parameters'))
 method.
 
     
-    parameter = solver_object.get_optimized_parameters(lower_bound, upper_bound);
+    parameter = solver_object.get_optimal_parameters(lower_bound, upper_bound);
     
 
 ## Changing the options

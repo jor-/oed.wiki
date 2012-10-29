@@ -20,7 +20,7 @@ Toolbox`](matlab:doc('optimal_experimental_design_toolbox')).
     
     Version =
     
-    0.6
+    0.6.1
     
     
     Release_Date =
