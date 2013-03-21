@@ -35,27 +35,27 @@ the following `Matlab` and `Toolbox` versions.
     
     Matlab_Version =
     
-    7.13
+    8.0
     
     
     Optimization_Toolbox_Version =
     
-    6.1
+    6.2.1
     
     
     Statistics_Toolbox_Version =
     
-    7.6
+    8.1
     
     
     Symbolic_Math_Toolbox_Version =
     
-    5.7
+    5.9
     
     
     Parallel_Computing_Toolbox_Version =
     
-    5.2
+    6.1
     
     
 
@@ -70,5 +70,5 @@ Further you can use the search function of the `Matlab` help browser to search
 through this help documentation.
 
   
-Published with MATLAB® 7.13
+[Published with MATLAB® R2012b](http://www.mathworks.com/products/matlab/)
 

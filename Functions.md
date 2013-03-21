@@ -16,6 +16,7 @@ Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) are listed here.
   * [`solver`](matlab:doc('solver')) - allows to calculate and optimize the quality of measurements of an experiment and allows to calculate a parameter estimation resulting from accomplished measurements.
   * [`solver_options`](matlab:doc('solver_options')) - represents the options for a solver object.
   * [`solver_edo_options`](matlab:doc('solver_edo_options')) - represents the options for the solver of the experimental design optimization problem.
+  * [`solver_po_options`](matlab:doc('solver_po_options')) - represents the options for the solver of the parameter optimization problem.
 
 ## Criteria
 
@@ -40,5 +41,5 @@ Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) are listed here.
   * [`model_util`](matlab:doc('model_util')) - represents an utility class with static auxiliary methods for working with model classes.
 
   
-Published with MATLAB® 7.13
+[Published with MATLAB® R2012b](http://www.mathworks.com/products/matlab/)
 

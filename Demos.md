@@ -19,9 +19,9 @@ here with an example.
     p = 1;                                     % Parameter of the model
     p0 = (1 + rand()) * p                      % Guessed parameter value
     
-    n = 5;                                     % Number of possible measurements
-    t_var = (1/n:1/n:1)                        % Possible measurements
-    v_var = 10^-2 * ones(1, n)                 % Variance of measuring result at these measurements
+    n = 5;                                     % Number of selectable measurements
+    t_var = (1/n:1/n:1)                        % Selectable measurements
+    v_var = 10^-2 * ones(1, n)                 % Variance of measurement result at these measurements
     
     model = model_explicit('p*t', 'p', 't');   % Create the model object
     sol = solver(model, p0, t_var', v_var');   % Create the solver object
@@ -48,7 +48,7 @@ here with an example.
 
     
     max = 3;                                     % Maximal number of measurements to choose
-    t_opt = sol.get_optimal_measurements(max)'   % Calculate the optimal measurements of the possible measurements
+    t_opt = sol.get_optimal_measurements(max)'   % Calculate the optimal measurements of the selectable measurements
     
     
     
@@ -63,10 +63,10 @@ here with an example.
 The smaller the value, the better the quality.
 
     
-    w_opt = sol.get_optimal_weightings(max)'        % Calculate the optimal weightings of the possible measurements
-    quality_opt = sol.get_quality(w_opt)            % Calculate quality resulting from optimal measurements
-    w_subopt = [ones(1, max), zeros(1, n - max)]    % Suboptimal weighting
-    quality_subopt = sol.get_quality(w_subopt)      % Calculate quality resulting from suboptimal measurements
+    w_opt = sol.get_optimal_weights(max)'          % Calculate the optimal weights of the selectable measurements
+    quality_opt = sol.get_quality(w_opt)           % Calculate quality resulting from optimal measurements
+    w_subopt = [ones(1, max), zeros(1, n - max)]   % Suboptimal weights
+    quality_subopt = sol.get_quality(w_subopt)     % Calculate quality resulting from suboptimal measurements
     
     
     
@@ -96,8 +96,8 @@ The smaller the value, the better the quality.
     
     m = 5;                                                                         % Number of accomplished measurements
     t_fix = ((1/m:1/m:1) + 1)';                                                    % Accomplished measurements
-    v_fix = 10^-2 * ones(n, 1);                                                    % Variance of measuring result at these measurements
-    eta = model_util.get_fictitious_measurement_results(model, p, t_fix, v_fix);   % Measuring results of the accomplished measurements
+    v_fix = 10^-2 * ones(n, 1);                                                    % Variance of measurement result at these measurements
+    eta = model_util.get_fictitious_measurement_results(model, p, t_fix, v_fix);   % Measurement results of the accomplished measurements
     sol.set_accomplished_measurements(t_fix, v_fix, eta);                          % Pass accomplished measurements to the solver object
     p_lw = 0;                                                                      % Lower bound of model parameter
     p_ub = 2;                                                                      % Upper bound of model parameter
@@ -115,7 +115,7 @@ The smaller the value, the better the quality.
 
     
     sol.set_initial_parameter_estimation(p_opt);   % Update parameter estimation
-    w_opt = sol.get_optimal_weightings(max)';      % Calculate the optimal weighting of the possible measurements
+    w_opt = sol.get_optimal_weights(max)';         % Calculate the optimal weights of the selectable measurements
     quality_old = sol.get_quality(zeros(n, 1))     % Calculate quality without additional measurements
     quality_new = sol.get_quality(w_opt)           % Calculate quality resulting from optimal additional measurements
     
@@ -140,7 +140,7 @@ between two choosen measurements has to be at least 0.4.
     
     A = diag(ones(m, 1)) + diag(ones(m - 1, 1), 1)   % Matrix for the constraints of the measurements
     b = ones(1, m)                                   % Vector for the constraints of the measurements
-    t_opt = sol.get_optimal_measurements(A, b')'     % Calculate the optimal measurements of the possible measurements considering the constraints
+    t_opt = sol.get_optimal_measurements(A, b')'     % Calculate the optimal measurements of the selectable measurements considering the constraints
     
     
     
@@ -165,5 +165,5 @@ between two choosen measurements has to be at least 0.4.
     
 
   
-Published with MATLAB® 7.13
+[Published with MATLAB® R2012b](http://www.mathworks.com/products/matlab/)
 

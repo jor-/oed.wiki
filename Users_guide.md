@@ -32,7 +32,7 @@ If the model function is given in an explicit form you can use the
 values and derivatives will then be calculated automatically.
 
     
-    model_object = model_explicit(model_function, parameter, dependent_variable);
+    model_object = model_explicit(model_function, parameter_variables, experimental_design_variables);
     
 
 If the model function is given as an initial value problem you can use the
@@ -41,8 +41,8 @@ problem must be specified. The necessary function values and derivatives will
 then be calculated automatically.
 
     
-    model_object = model_ivp(dependent_variable, independent_variable, parameter, ...
-        differential_equation, integration_interval, starting_point);
+    model_object = model_ivp(differential_equation, parameter_variables, ...
+        independent_variable, initial_value, dependent_variable, integration_interval);
     
 
 If you are using the [`model_ivp`](matlab:doc('model_ivp')) class you can
@@ -69,7 +69,7 @@ object via the [`constructor`](matlab:doc('solver.solver')).
 
     
     solver_object = solver(model_object, ...
-        parameter_estimation, measuring_points, corresponding_variances);
+        parameter_estimation, measurement_points, corresponding_variances);
     
 
 Then you have to pass the previously created [`model`](matlab:doc('model'))
@@ -90,14 +90,13 @@ can arise for example from experience or previous measurements.
     solver_object.set_initial_parameter_estimation(parameter_estimation);
     
 
-Next you have to specify possible measurements and there corresponding
+Next you have to specify selectable measurements and there corresponding
 variances of the measurement errors. This can be done via the
-[`constructor`](matlab:doc('solver.solver')) and the
-[`set_possible_measurements`](matlab:doc('solver.set_possible_measurements'))
-method.
+[`constructor`](matlab:doc('solver.solver')) and the [`set_selectable_measurem
+ents`](matlab:doc('solver.set_selectable_measurements')) method.
 
     
-    solver_object.set_possible_measurements(measuring_points, ...
+    solver_object.set_selectable_measurements(measurement_points, ...
         corresponding_variances);
     
 
@@ -107,30 +106,30 @@ be set via the [`set_accomplished_measurements`](matlab:doc('solver.set_accomp
 lished_measurements')) method.
 
     
-    solver_object.set_accomplished_measurements(measuring_points, ...
-        corresponding_variances, measuring_results);
+    solver_object.set_accomplished_measurements(measurement_points, ...
+        corresponding_variances, measurement_results);
     
 
 ## Optimizing measurements
 
 Now you can calculate the optimal measurements by using the
-[`get_optimized_weightings`](matlab:doc('solver.get_optimized_weightings'))
-method of your solver object. The result of the
-[`get_optimized_weightings`](matlab:doc('solver.get_optimized_weightings'))
-method is a weighting 0 or 1 for each measurements. 1 means the measurement
-has been chosen and 0 means the measurement has not been chosen. You can pass
-linear constraints to the measurements. Thereby, for example, a restriction to
-the cost of the measurements can be achieved.
+[`get_optimized_weights`](matlab:doc('solver.get_optimized_weights')) method
+of your solver object. The result of the
+[`get_optimized_weights`](matlab:doc('solver.get_optimized_weights')) method
+is a weight 0 or 1 for each measurements. 1 means the measurement has been
+chosen and 0 means the measurement has not been chosen. You can pass linear
+constraints to the measurements. Thereby, for example, a restriction to the
+cost of the measurements can be achieved.
 
     
-    weightings = solver_object.get_optimized_weightings(A, b);
+    weights = solver_object.get_optimized_weights(A, b);
     
 
 A common case is that the number of selected measurements should be
 restricted. This can be achieved directly as follows.
 
     
-    weightings = solver_object.get_optimized_weightings(maximal);
+    weights = solver_object.get_optimized_weights(maximal);
     
 
 ## Quality of measurements
@@ -140,7 +139,7 @@ You can also calculate the quality of a set of measurements with the
 example, to calculate the quality resulting by omitting some measurements.
 
     
-    quality = solver_object.get_quality(weightings);
+    quality = solver_object.get_quality(weights);
     
 
 ## Optimize model parameters
@@ -156,35 +155,17 @@ method.
 
 ## Changing the options
 
-The options for the optimization of the experimental design are stored in an
-[`solver_options`](matlab:doc('solver_options')) object. To change these
-options you have to pass an an
-[`solver_options`](matlab:doc('solver_options')) with your desired options to
-your [`solver`](matlab:doc('solver')) object.
+Several options are available to configure the optimization of the
+experimental designs and model parameters according to your needs. You can set
+your desired option with the [`set_option`](matlab:doc('solver.set_option'))
+method of your [`solver`](matlab:doc('solver')) object.
 
     
-    solver_object.set_options(solver_options);
+    solver_object.set_option('option1', value1);
+    solver_object.set_option('option2', value2);
     
 
-At the instantiation of your [`solver_options`](matlab:doc('solver_options'))
-object you can pass your desired (non-default) options to the
-[`constructor`](matlab:doc('solver_options.solver_options')).
-
-    
-    solver_options_object = solver_options(...
-        'option1', value1, 'option2', value2, ...);
-    
-
-It is also possible to set your desired options after the instantiation of
-your [`solver_options`](matlab:doc('solver_options')) object with the
-[`set_option`](matlab:doc('solver_options.set_option')) method.
-
-    
-    solver_options_object.set_option('option1', value1);
-    solver_options_object.set_option('option2', value2);
-    
-
-The possible options for the experimental design are
+The possible options are
 
   * `'parameter_estimation'`: whether a parameter estimation should be performed befor the optimal design estimation or not (_possible values:_ `'yes'`, `'no'`, _default:_ `'no'`)
 
@@ -198,31 +179,20 @@ The possible options for the experimental design are
 
   * `'scale_covariance_matrix'`: whether the covariance matrix should be scaled or not (_possible values:_ `'yes'`, `'no'`, _default:_ `'yes'`)
 
-  * `'solver_edo_options'`: the solver to be used to solve the experimental design optimization problem (_possible values:_ an object of the [`solver_edo_options`](matlab:doc('solver_edo_options')) class, _default:_ a default [`solver_edo_options`](matlab:doc('solver_edo_options')) object)
+  * `'edo_algorithm'`: the method to be used to solve the experimental design optimization problem (_possible values_: `'direct'`, `'local_sqp'`, _default_: `'local_sqp'`)
 
-The options for the solver of the experimental design optimization problem are
-stored in a [`solver_edo_options`](matlab:doc('solver_edo_options')) object.
-They can be set via the
-[`constructor`](matlab:doc('solver_edo_options.solver_edo_options')).
+  * `'edo_max_fun_evals'`: the number of maximal model evaluations done by the 'local_sqp' solver (_possible values_: a non-negative integer, _default_: `10^3`)
 
-    
-    solver_edo_options_object = solver_edo_options('option1', value1, 'option2', value2, ...);
-    
+  * `'edo_max_iter'`: the number of maximal iterations of the 'local_sqp' solver (_possible values_: a non-negative integer, _default_: `5*10^1`)
 
-You can change the options also after the instantiation with the
-[`set_option`](matlab:doc('solver_options.set_option')) method.
+  * `'po_algorithm'`: the method to be used to solve the parameter optimization problem (_possible values_: `'trust-region-reflective'`, `'levenberg-marquardt'`, _default_: `'trust-region-reflectiv'`)
 
-    
-    solver_edo_options_object.set_option('option1', value1);
-    solver_edo_options_object.set_option('option2', value2);
-    
+  * `'po_scale_parameter'`: whether the parameter have to be scaled for the optimization (_possible values_: `'yes'`, `'no'`, _default_: `'yes'`)
 
-The possible options for the solver are
+  * `'po_max_fun_evals'`: the number of maximal model evaluations done by the solver (_possible values_: a non-negative integer, _default_: `3 * 10^3`)
 
-  * `'algorithm'`: the method to be used to solve the experimental design optimization problem (_possible values_: `'direct'`, `'local_sqp'`, _default_: `'local_sqp'`)
-  * `'max_fun_evals'`: the number of maximal model evaluations done by the solver (_possible values_: a non-negative integer, _default_: `10^3`)
-  * `'max_iter'`: the number of maximal iterations of the solver (_possible values_: a non-negative integer, _default_: `5*10^1`)
+  * `'po_max_iter'`: the number of maximal iterations of the solver (_possible values_: a non-negative integer, _default_: `3 * 10^3`)
 
   
-Published with MATLAB® 7.13
+[Published with MATLAB® R2012b](http://www.mathworks.com/products/matlab/)
 
