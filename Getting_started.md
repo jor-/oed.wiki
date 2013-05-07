@@ -17,9 +17,9 @@ To use some of the features of the [`Optimal Experimental Design
 Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) some additional
 `Matlab Toolboxes` are required.
 
-  * `Optimization Toolbox` - The `Optimization Toolbox` is needed for the local SQP solver and the parameter estimation.
+  * `Optimization Toolbox` - The `Optimization Toolbox` is needed optimizing experimental designs with the local SQP solver and for optimizing the model parameters.
 
-  * `Statistics Toolbox` - The `Statistics Toolbox` is needed for the region estimation.
+  * `Statistics Toolbox` - The `Statistics Toolbox` is needed for the region estimation option for the optimization of experimental designs.
 
   * `Symbolic Math Toolbox` - The `Symbolic Math Toolbox` is needed for the explicit model ([`model_explicit`](matlab:doc('model_explicit'))) and the initial value problem model ([`model_ivp`](matlab:doc('model_ivp'))).
 

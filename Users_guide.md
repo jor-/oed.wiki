@@ -10,7 +10,8 @@ application.
   * Creating and configuring an `solver` object
   * Optimizing measurements
   * Quality of measurements
-  * Optimize model parameters
+  * Optimizing model parameters
+  * Estimating uncertainty of optimized model parameters
   * Changing the options
 
 ## Specify the model
@@ -142,7 +143,7 @@ example, to calculate the quality resulting by omitting some measurements.
     quality = solver_object.get_quality(weights);
     
 
-## Optimize model parameters
+## Optimizing model parameters
 
 If you have done previous measurements you can optimize the model parameters
 with your measurement results. For that you can use the
@@ -151,6 +152,18 @@ method.
 
     
     parameter = solver_object.get_optimal_parameters(lower_bound, upper_bound);
+    
+
+## Estimating uncertainty of optimized model parameters
+
+After optimizing the model parameters with your measurement results, this
+toolbox allows you to estimate how close the optimized parameters might be to
+the real parameters. For that you can use the
+[`get_confidence_intervals`](matlab:doc('solver.get_confidence_intervals'))
+method.
+
+    
+    confidence_intervals = solver.get_confidence_intervals();
     
 
 ## Changing the options

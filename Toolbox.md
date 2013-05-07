@@ -20,19 +20,19 @@ Toolbox`](matlab:doc('optimal_experimental_design_toolbox')).
     
     Version =
     
-    0.6.3
+    0.7
     
     
     Release_Date =
     
-    25-Feb-2013
+    06-May-2013
     
     
 
 ## Copyright
 
-Copyright (C) 2010-2013 Joscha Reimer [jor@informatik.uni-
-kiel.de](mailto:jor@informatik.uni-kiel.de)
+Author: Joscha Reimer, [jor@informatik.uni-kiel.de](mailto:jor@informatik.uni-
+kiel.de), 2010-2013
 
 This file is part of the Optimal Experimental Design Toolbox.
 

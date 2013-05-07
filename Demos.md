@@ -10,6 +10,7 @@ here with an example.
   * Calculate optimal measurements
   * Calculate quality of measurements
   * Estimate model parameter from accomplished measurements
+  * Estimate uncertainty of optimized model parameters
   * Calculate gain of additional measurements
   * Calculate optimal measurements with constraints
 
@@ -30,7 +31,7 @@ here with an example.
     
     p0 =
     
-        1.8147
+        1.1835
     
     
     t_var =
@@ -77,7 +78,7 @@ The smaller the value, the better the quality.
     
     quality_opt =
     
-        0.0015
+        0.0036
     
     
     w_subopt =
@@ -87,27 +88,47 @@ The smaller the value, the better the quality.
     
     quality_subopt =
     
-        0.0054
+        0.0127
     
     
 
 ## Estimate model parameter from accomplished measurements
 
     
-    m = 5;                                                                         % Number of accomplished measurements
+    m = 10;                                                                         % Number of accomplished measurements
     t_fix = ((1/m:1/m:1) + 1)';                                                    % Accomplished measurements
-    v_fix = 10^-2 * ones(n, 1);                                                    % Variance of measurement result at these measurements
+    v_fix = 10^-2 * ones(m, 1);                                                    % Variance of measurement result at these measurements
     eta = model_util.get_fictitious_measurement_results(model, p, t_fix, v_fix);   % Measurement results of the accomplished measurements
     sol.set_accomplished_measurements(t_fix, v_fix, eta);                          % Pass accomplished measurements to the solver object
-    p_lw = 0;                                                                      % Lower bound of model parameter
+    p_lb = 0;                                                                      % Lower bound of model parameter
     p_ub = 2;                                                                      % Upper bound of model parameter
-    p_opt = sol.get_optimal_parameters(p_lw, p_ub)                                 % Optimize model parameter from accomplished measurements
+    p_opt = sol.get_optimal_parameters(p_lb, p_ub)                                 % Optimize model parameter from accomplished measurements
     
     
     
     p_opt =
     
-        0.9877
+        1.0062
+    
+    
+
+## Estimate uncertainty of optimized model parameters
+
+    
+    confidence_intervals = sol.get_confidence_intervals();	% Calculate absolute values by which the optimized parameters differ from the real parameters at most with a probability of 95%
+    p_real_lb = p_opt - confidence_intervals                % Lower bound of real model parameter
+    p_real_ub = p_opt + confidence_intervals                % Lower bound of real model parameter
+    
+    
+    
+    p_real_lb =
+    
+        0.9669
+    
+    
+    p_real_ub =
+    
+        1.0455
     
     
 
@@ -123,12 +144,12 @@ The smaller the value, the better the quality.
     
     quality_old =
     
-       7.7656e-04
+       3.9747e-04
     
     
     quality_new =
     
-       6.7439e-04
+       3.6786e-04
     
     
 
@@ -138,8 +159,8 @@ We are constraining the choose of measurements in such a way that distance
 between two choosen measurements has to be at least 0.4.
 
     
-    A = diag(ones(m, 1)) + diag(ones(m - 1, 1), 1)   % Matrix for the constraints of the measurements
-    b = ones(1, m)                                   % Vector for the constraints of the measurements
+    A = diag(ones(n, 1)) + diag(ones(n - 1, 1), 1)   % Matrix for the constraints of the measurements
+    b = ones(1, n)                                   % Vector for the constraints of the measurements
     t_opt = sol.get_optimal_measurements(A, b')'     % Calculate the optimal measurements of the selectable measurements considering the constraints
     
     
