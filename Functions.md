@@ -40,6 +40,5 @@ Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) are listed here.
   * [`model_C3`](matlab:doc('model_C3')) - models the concentration C of the suspended sediment above the marsh surface with three parameters.
   * [`model_util`](matlab:doc('model_util')) - represents an utility class with static auxiliary methods for working with model classes.
 
-  
-[Published with MATLAB® R2012b](http://www.mathworks.com/products/matlab/)
+[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)
 

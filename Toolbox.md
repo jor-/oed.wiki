@@ -16,23 +16,15 @@ optimize model parameters and corresponding measurement conditions.
 This is the following version of the [`Optimal Experimental Design
 Toolbox`](matlab:doc('optimal_experimental_design_toolbox')).
 
-    
-    
     Version =
-    
-    0.7
-    
-    
+    1.0.0
     Release_Date =
-    
-    06-May-2013
-    
-    
+    12-Mar-2015
 
 ## Copyright
 
-Author: Joscha Reimer, [jor@informatik.uni-kiel.de](mailto:jor@informatik.uni-
-kiel.de), 2010-2013
+Copyright (C) 2010-2015 Joscha Reimer [jor@informatik.uni-
+kiel.de](mailto:jor@informatik.uni-kiel.de)
 
 This file is part of the Optimal Experimental Design Toolbox.
 
@@ -50,6 +42,5 @@ You should have received a copy of the GNU General Public License along with
 the Optimal Experimental Design Toolbox. If not, see
 [http://www.gnu.org/licenses/](http://www.gnu.org/licenses/).
 
-  
-[Published with MATLAB® R2012b](http://www.mathworks.com/products/matlab/)
+[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)
 

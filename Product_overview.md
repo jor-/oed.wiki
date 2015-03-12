@@ -11,7 +11,6 @@ optimize model parameters and corresponding measurement conditions.
   * Constrain the measurements
   * Take previous measurements into account
   * Optimize model parameters
-  * Estimate uncertainty of parameter estimation
 
 ## Introduction
 
@@ -37,7 +36,7 @@ determining the parameters, is minimal.
 
 ## Constrain the measurements
 
-In addition, it is possible to define linear constraints to the measurement
+In addition it is possible to define linear constraints to the measurement
 points. Thus, for example, the total cost of the measurement that will be
 chosen can be limited. A simple constraint, for example, can be a maximal
 number of measurements.
@@ -51,16 +50,10 @@ would be and thereby, if further measurements are necessary.
 
 ## Optimize model parameters
 
-Furthermore, the [`Optimal Experimental Design
+Furthermore the [`Optimal Experimental Design
 Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) can optimize the
 parameters of models by means of accomplished measurements. Box constraints on
 the model parameters can be considered in the optimization.
 
-## Estimate uncertainty of parameter estimation
-
-In addition, using the previous measurements, an estimation can be performed
-how close the optimized parameters might be to the real parameters.
-
-  
-[Published with MATLAB® R2012b](http://www.mathworks.com/products/matlab/)
+[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)
 
