@@ -1,4 +1,4 @@
-# Demos
+# Multidimensional demo
 
 Different use cases of the `[Optimal Experimental Design
 Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) are illustrated
@@ -37,7 +37,7 @@ multidimensional measurements.
     
     p0 =
     
-       -0.0613    0.8816
+        0.1324    0.5975
     
     
     t_var =
@@ -84,9 +84,9 @@ multidimensional measurements.
     
     t_opt =
     
+             0    1.0000
         1.0000         0
         1.0000    0.3333
-        1.0000    0.6667
     
     
 
@@ -108,20 +108,20 @@ The smaller the value, the better the quality.
          0
          0
          0
-         0
+         1
          0
          0
          0
          0
          1
          1
-         1
+         0
          0
     
     
     quality_opt =
     
-        1.1394
+        0.1635
     
     
     w_subopt =
@@ -163,8 +163,8 @@ The smaller the value, the better the quality.
     
     p_opt =
     
-        0.0051
-        0.9822
+        0.0194
+        1.0010
     
     
 
@@ -181,12 +181,12 @@ The smaller the value, the better the quality.
     
     quality_old =
     
-      157.4658
+        6.9695
     
     
     quality_new =
     
-       54.7477
+        3.3681
     
     
 
@@ -247,7 +247,7 @@ measurements should have different values in the x variable.
     t_opt =
     
              0    1.0000
-        0.5000    1.0000
+        0.5000         0
         1.0000         0
     
     

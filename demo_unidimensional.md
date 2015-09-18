@@ -1,4 +1,4 @@
-# Demos
+# Scalar demo
 
 Different use cases of the `[Optimal Experimental Design
 Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) are illustrated
@@ -32,7 +32,7 @@ measurements.
     
     p0 =
     
-        1.6948
+        1.8147
     
     
     t_var =
@@ -95,7 +95,7 @@ The smaller the value, the better the quality.
     
     quality_opt =
     
-        0.0019
+        0.0017
     
     
     w_subopt =
@@ -109,7 +109,7 @@ The smaller the value, the better the quality.
     
     quality_subopt =
     
-        0.0111
+        0.0097
     
     
 
@@ -130,7 +130,7 @@ The smaller the value, the better the quality.
     
     p_opt =
     
-        0.9941
+        1.0005
     
     
 
@@ -147,7 +147,7 @@ The smaller the value, the better the quality.
     
     quality_old =
     
-        0.0056
+        0.0055
     
     
     quality_new =
