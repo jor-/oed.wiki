@@ -1,9 +1,9 @@
 # Optimal Experimental Design Toolbox
 
-This is the documentation of the [`Optimal Experimental Design
-Toolbox`](matlab:doc('optimal_experimental_design_toolbox')). The [`Optimal
+This is the documentation of the `[Optimal Experimental Design
+Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)). The `[Optimal
 Experimental Design
-Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) allows to
+Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) allows to
 optimize model parameters and corresponding measurement conditions.
 
 ## Contents
@@ -13,13 +13,21 @@ optimize model parameters and corresponding measurement conditions.
 
 ## Version
 
-This is the following version of the [`Optimal Experimental Design
-Toolbox`](matlab:doc('optimal_experimental_design_toolbox')).
+This is the following version of the `[Optimal Experimental Design
+Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)).
 
+    
+    
     Version =
-    1.0.0
+    
+    1.0.1
+    
+    
     Release_Date =
-    12-Mar-2015
+    
+    18-Sep-2015
+    
+    
 
 ## Copyright
 
@@ -40,7 +48,8 @@ Public License for more details.
 
 You should have received a copy of the GNU General Public License along with
 the Optimal Experimental Design Toolbox. If not, see
-[http://www.gnu.org/licenses/](http://www.gnu.org/licenses/).
+<http://www.gnu.org/licenses/>.
 
-[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)
+  
+[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)  
 

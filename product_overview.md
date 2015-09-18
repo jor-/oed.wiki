@@ -1,7 +1,7 @@
 # Product overview
 
-The [`Optimal Experimental Design
-Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) allows to
+The `[Optimal Experimental Design
+Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) allows to
 optimize model parameters and corresponding measurement conditions.
 
 ## Contents
@@ -27,9 +27,9 @@ parameters which saves time, money and effort.
 ## Optimize measurement conditions
 
 You only have to specify the model function, the selectable measurements and
-the variances of the corresponding measurement errors. Than the [`Optimal
+the variances of the corresponding measurement errors. Than the `[Optimal
 Experimental Design
-Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) can calculate
+Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) can calculate
 which measurements you have to use to be able to determine the parameters
 optimally. Optimally here means that the expected error, which will be done by
 determining the parameters, is minimal.
@@ -50,10 +50,11 @@ would be and thereby, if further measurements are necessary.
 
 ## Optimize model parameters
 
-Furthermore the [`Optimal Experimental Design
-Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) can optimize the
-parameters of models by means of accomplished measurements. Box constraints on
-the model parameters can be considered in the optimization.
+Furthermore the `[Optimal Experimental Design
+Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) can optimize
+the parameters of models by means of accomplished measurements. Box
+constraints on the model parameters can be considered in the optimization.
 
-[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)
+  
+[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)  
 

@@ -1,141 +1,184 @@
 # User's guide
 
-This user's guide demonstrates the features of the [`Optimal Experimental
-Design Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) and their
-application.
+This user's guide demonstrates the features of the `[Optimal Experimental
+Design Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) and
+their application.
 
 ## Contents
 
   * Specify the model
-  * Creating and configuring an `solver` object
-  * Optimizing measurements
+  * Create and configure an `solver` object
+  * Optimize measurements
   * Quality of measurements
   * Optimize model parameters
-  * Changing the options
+  * Change options
 
 ## Specify the model
 
 The first step to optimizing of model parameters or corresponding measurement
-conditions with the [`Optimal Experimental Design
-Toolbox`](matlab:doc('optimal_experimental_design_toolbox')) is to specify the
-model function. This is done by providing an object that implements the
-[`model`](matlab:doc('model')) interface, which prescribes methods for the
+conditions with the `[Optimal Experimental Design
+Toolbox`](matlab:doc\('optimal_experimental_design_toolbox'\)) is to specify
+the model function. This is done by providing an object that implements the
+`[model`](matlab:doc\('model'\)) interface, which prescribes methods for the
 model function and its first and second derivative with respect to the model
 parameters.
 
+    
+    
     model_object = model_class();
+    
 
 If the model function is given in an explicit form you can use the
-[`model_explicit`](matlab:doc('model_explicit')) class. The necessary function
-values and derivatives will then be calculated automatically.
+`[model_explicit`](matlab:doc\('model_explicit'\)) class. The necessary
+function values and derivatives will then be calculated automatically.
 
+    
+    
     model_object = model_explicit(model_function, parameter_variables, experimental_design_variables);
+    
 
 If the model function is given as an initial value problem you can use the
-[`model_ivp`](matlab:doc('model_ivp')) class. There only the initial value
+`[model_ivp`](matlab:doc\('model_ivp'\)) class. There only the initial value
 problem must be specified. The necessary function values and derivatives will
 then be calculated automatically.
 
+    
+    
     model_object = model_ivp(differential_equation, parameter_variables, ...
         independent_variable, initial_value, dependent_variable, integration_interval);
+    
 
-If you are using the [`model_ivp`](matlab:doc('model_ivp')) class you can
+If you are using the `[model_ivp`](matlab:doc\('model_ivp'\)) class you can
 obtain a speedup by calculating the necessary derivations of the model in
 parallel. To achieve that you only have to open a `matlabpool` before the
 calulations.
 
+    
+    
     matlabpool open number_of_cores
+    
 
 If you have an arbitrary implementation of the model function without the
 derivatives with respect to the parameters you can implement the
-[`model_fd`](matlab:doc('model_fd')) interface instead of the
-[`model`](matlab:doc('model')) interface. This provides the first and second
+`[model_fd`](matlab:doc\('model_fd'\)) interface instead of the
+`[model`](matlab:doc\('model'\)) interface. This provides the first and second
 derivatives with respect to the parameters by finite differences
 approximations.
 
-## Creating and configuring an `solver` object
+## Create and configure an `solver` object
 
-The next step is to create and configure an [`solver`](matlab:doc('solver'))
-object. First of all you have to create an [`solver`](matlab:doc('solver'))
-object via the [`constructor`](matlab:doc('solver.solver')).
+The next step is to create and configure an `[solver`](matlab:doc\('solver'\))
+object. First of all you have to create an `[solver`](matlab:doc\('solver'\))
+object via the `[constructor`](matlab:doc\('solver.solver'\)).
 
+    
+    
     solver_object = solver(model_object, ...
         parameter_estimation, measurement_points, corresponding_variances);
+    
 
-Then you have to pass the previously created [`model`](matlab:doc('model'))
-object presenting your model function to your [`solver`](matlab:doc('solver'))
-object. This can be done via the [`constructor`](matlab:doc('solver.solver'))
-or the [`set_model`](matlab:doc('solver.set_model')) method.
+Then you have to pass the previously created `[model`](matlab:doc\('model'\))
+object presenting your model function to your
+`[solver`](matlab:doc\('solver'\)) object. This can be done via the
+`[constructor`](matlab:doc\('solver.solver'\)) or the
+`[set_model`](matlab:doc\('solver.set_model'\)) method.
 
+    
+    
     solver_object.set_model(model_object);
+    
 
 Further an approximation of the parameter values must be specified via the
-[`constructor`](matlab:doc('solver.solver')) or the [`set_initial_parameter_es
-timation`](matlab:doc('solver.set_initial_parameter_estimation')) method. This
-can arise for example from experience or previous measurements.
+`[constructor`](matlab:doc\('solver.solver'\)) or the `[set_initial_parameter_
+estimation`](matlab:doc\('solver.set_initial_parameter_estimation'\)) method.
+This can arise for example from experience or previous measurements.
 
+    
+    
     solver_object.set_initial_parameter_estimation(parameter_estimation);
+    
 
 Next you have to specify selectable measurements and there corresponding
 variances of the measurement errors. This can be done via the
-[`constructor`](matlab:doc('solver.solver')) and the [`set_selectable_measurem
-ents`](matlab:doc('solver.set_selectable_measurements')) method.
+`[constructor`](matlab:doc\('solver.solver'\)) and the `[set_selectable_measur
+ements`](matlab:doc\('solver.set_selectable_measurements'\)) method.
 
+    
+    
     solver_object.set_selectable_measurements(measurement_points, ...
         corresponding_variances);
+    
 
 If you already have done previous measurements, this can be included. The
 measurements and there corresponding variances of the measurement errors can
-be set via the [`set_accomplished_measurements`](matlab:doc('solver.set_accomp
-lished_measurements')) method.
+be set via the `[set_accomplished_measurements`](matlab:doc\('solver.set_accom
+plished_measurements'\)) method.
 
+    
+    
     solver_object.set_accomplished_measurements(measurement_points, ...
         corresponding_variances, measurement_results);
+    
 
-## Optimizing measurements
+## Optimize measurements
 
 Now you can calculate the optimal measurements by using the
-[`get_optimized_weights`](matlab:doc('solver.get_optimized_weights')) method
+`[get_optimized_weights`](matlab:doc\('solver.get_optimized_weights'\)) method
 of your solver object. The result of the
-[`get_optimized_weights`](matlab:doc('solver.get_optimized_weights')) method
+`[get_optimized_weights`](matlab:doc\('solver.get_optimized_weights'\)) method
 is a weight 0 or 1 for each measurements. 1 means the measurement has been
 chosen and 0 means the measurement has not been chosen. You can pass linear
 constraints to the measurements. Thereby, for example, a restriction to the
 cost of the measurements can be achieved.
 
+    
+    
     weights = solver_object.get_optimized_weights(A, b);
+    
 
 A common case is that the number of selected measurements should be
 restricted. This can be achieved directly as follows.
 
+    
+    
     weights = solver_object.get_optimized_weights(maximal);
+    
 
 ## Quality of measurements
 
 You can also calculate the quality of a set of measurements with the
-[`get_quality`](matlab:doc('solver.get_quality')) method. This allows, for
+`[get_quality`](matlab:doc\('solver.get_quality'\)) method. This allows, for
 example, to calculate the quality resulting by omitting some measurements.
 
+    
+    
     quality = solver_object.get_quality(weights);
+    
 
 ## Optimize model parameters
 
 If you have done previous measurements you can optimize the model parameters
 with your measurement results. For that you can use the
-[`get_optimal_parameters`](matlab:doc('solver.get_optimal_parameters'))
+`[get_optimal_parameters`](matlab:doc\('solver.get_optimal_parameters'\))
 method.
 
+    
+    
     parameter = solver_object.get_optimal_parameters(lower_bound, upper_bound);
+    
 
-## Changing the options
+## Change options
 
 Several options are available to configure the optimization of the
 experimental designs and model parameters according to your needs. You can set
-your desired option with the [`set_option`](matlab:doc('solver.set_option'))
-method of your [`solver`](matlab:doc('solver')) object.
+your desired option with the `[set_option`](matlab:doc\('solver.set_option'\))
+method of your `[solver`](matlab:doc\('solver'\)) object.
 
+    
+    
     solver_object.set_option('option1', value1);
     solver_object.set_option('option2', value2);
+    
 
 The possible options are
 
@@ -147,7 +190,7 @@ The possible options are
 
   * `'debug'`: the level of debug information to be displayed (_possible values:_ a non-negative integer, _default:_ `0` (no debug informations))
 
-  * `'criterion'`: the criterion for the quality of an experimental design (_possible values:_ an object of the [`criterion`](matlab:doc('criterion')) class, _default:_ a [`criterion_A`](matlab:doc('criterion_A')) object)
+  * `'criterion'`: the criterion for the quality of an experimental design (_possible values:_ an object of the `[criterion`](matlab:doc\('criterion'\)) class, _default:_ a `[criterion_A`](matlab:doc\('criterion_A'\)) object)
 
   * `'edo_algorithm'`: the method to be used to solve the experimental design optimization problem (_possible values_: `'direct'`, `'local_sqp'`, _default_: `'local_sqp'`)
 
@@ -165,5 +208,6 @@ The possible options are
 
   * `'po_max_iter'`: the number of maximal iterations of the solver (_possible values_: a non-negative integer, _default_: `3 * 10^3`)
 
-[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)
+  
+[Published with MATLAB® R2014a](http://www.mathworks.com/products/matlab/)  
 
